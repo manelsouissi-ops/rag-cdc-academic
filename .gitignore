@@ -1,0 +1,38 @@
+# Python environments, bytecode, and local tooling.
+.venv/
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+
+# Local configuration and secrets.
+.env
+.env.*
+!.env.example
+
+# Authorized corpus files and source-derived local outputs.
+data/documents/*
+!data/documents/.gitkeep
+data/corpus_manifest.json
+data/chunking_output/*
+!data/chunking_output/.gitkeep
+data/chroma_db/
+data/index_backups/
+data/indexes/
+chroma/
+*.sqlite3
+
+# Private evaluation inputs and all execution evidence, reports, and screenshots.
+tests/evaluation_questions.json
+evidence/
+
+# Corpus-specific diagnostics and tests retained locally only.
+scripts/run_phase4_retrieval.py
+scripts/run_ccap_chunking_experiment.py
+tests/test_document_loader.py
+
+# Local logs and temporary/generated material.
+tmp/
+*.log
+*.out
+*.err

@@ -1,0 +1,9 @@
+{
+  "active_documents": [
+    "authorized_public_document.pdf"
+  ],
+  "validation_samples": [],
+  "public_source_references": {
+    "authorized_public_document.pdf": "https://publisher.example.org/authorized-public-document"
+  }
+}
