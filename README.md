@@ -1,14 +1,12 @@
 # Assistant documentaire RAG — Analyse de cahiers des charges
 
-Projet universitaire de RAG local pour analyser des cahiers des charges et autres documents de référence. Le dépôt contient l'application, les tests et les trois documents Markdown CONCEPT explicitement autorisés pour cette publication. Les bases locales, les résultats d'exécution et les documents tiers non autorisés restent exclus.
+Projet universitaire de RAG local pour analyser des cahiers des charges et autres documents de référence.
 
 **Auteurs :** Manel Souissi et Mohamed Raed Trifi
 
 ## Contexte et choix du projet
 
-Manel Souissi et Mohamed Raed Trifi ont choisi ce projet RAG ensemble, car il constitue une base technique utile au PFE de Manel Souissi chez CONCEPT. Les trois documents Markdown provenant de CONCEPT sont publiés ici avec l’autorisation explicite de l’entreprise. Ils ne possèdent pas d’URL de téléchargement externe, car ils sont diffusés dans ce dépôt avec cette autorisation. Les documents professionnels originaux ne peuvent être montrés que si l’autorisation de CONCEPT le permet.
-
-Cette précision concerne uniquement les trois documents CONCEPT. Le PDF AfDB et le DOCX UNDP conservent des provenances et conditions de diffusion distinctes, indiquées dans les sections dédiées ; ils ne doivent pas être assimilés aux documents confidentiels de CONCEPT.
+Manel Souissi et Mohamed Raed Trifi ont choisi ce sujet parce qu’il constitue une base technique pour le PFE de Manel Souissi chez CONCEPT, centré sur le traitement intelligent de cahiers des charges et de documents d’appel d’offres.
 
 ## Périmètre et formats
 
@@ -21,19 +19,15 @@ L'application prend en charge les formats Markdown, PDF textuel et DOCX :
 
 Les bases ChromaDB, sorties d’indexation, évaluations locales et captures d’écran restent exclues du dépôt public.
 
-## Corpus de publication et provenance
+## Corpus documentaire
 
-Le corpus local de production comporte cinq documents. Trois sont inclus dans le dépôt grâce à l’autorisation CONCEPT ; les deux autres ne sont **pas** redistribués.
+Le RAG a été développé et testé localement sur cinq documents : trois Markdown, un PDF et un DOCX. Les trois documents Markdown CONCEPT (`CCAP_Tataouine.md`, `CPTP_Tataouine.md` et `TdR_Ketchi.md`) sont inclus dans ce dépôt avec l’autorisation de CONCEPT.
 
-| Document | Format | Statut dans ce dépôt | Provenance / action requise |
-| --- | --- | --- | --- |
-| `CCAP_Tataouine.md` | Markdown | Inclus | Document CONCEPT, publication autorisée par CONCEPT. |
-| `CPTP_Tataouine.md` | Markdown | Inclus | Document CONCEPT, publication autorisée par CONCEPT. |
-| `TdR_Ketchi.md` | Markdown | Inclus | Document CONCEPT, publication autorisée par CONCEPT. |
-| `AfDB_Borana_Water_Supply_Addendum.pdf` | PDF | Non inclus | Télécharger depuis la [source officielle AfDB](https://www.afdb.org/sites/default/files/documents/project-related-procurement/addendum_no.1_ebc_dubluk_route_water_supply_borana_ii.pdf) après avoir vérifié les conditions applicables. |
-| `UNDP_Ghana_Terms_of_Reference.docx` | DOCX | Non inclus | Le fichier local n’a pas de lien officiel exact vérifié dans le projet. Obtenir une copie autorisée et confirmer les droits avant utilisation. |
+Le PDF `AfDB_Borana_Water_Supply_Addendum.pdf` est disponible depuis sa [source officielle AfDB](https://www.afdb.org/sites/default/files/documents/project-related-procurement/addendum_no.1_ebc_dubluk_route_water_supply_borana_ii.pdf). Le DOCX `UNDP_Ghana_Terms_of_Reference.docx` a été utilisé et validé localement ; la [page UNDP associée](https://www.undp.org/ghana/press-releases/call-proposals-enhancing-socio-economic-livelihoods-northern-ghana) est fournie comme référence, sans affirmer qu’elle distribue exactement ce fichier DOCX.
 
-Les conditions AfDB autorisent le téléchargement/copie pour usage personnel et non commercial, mais ne donnent pas une autorisation claire de redistribution publique de ce fichier de marché : il reste donc hors du commit. Les conditions UNDP réservent également la redistribution des documents à une autorisation préalable, sauf indication contraire. Le clone public est reproductible avec les trois Markdown inclus ; la reproduction exacte du corpus à cinq documents reste conditionnée à l’obtention autorisée des deux documents tiers.
+L’index local complet des cinq documents contient 33 vecteurs. Un clone public peut reproduire directement l’exemple à trois documents inclus. Pour reconstruire l’environnement local exact à cinq documents, ajoutez les deux fichiers externes obtenus de manière appropriée avant l’indexation.
+
+Téléchargez et utilisez les documents externes conformément à leurs conditions de diffusion et à vos autorisations ; ils ne sont pas inclus dans ce dépôt.
 
 ## Architecture RAG en huit étapes
 
