@@ -10,9 +10,14 @@ __pycache__/
 .env.*
 !.env.example
 
-# Authorized corpus files and source-derived local outputs.
+# Corpus and source-derived local outputs. The three CONCEPT Markdown files
+# below are explicitly authorized for this repository; third-party downloads
+# remain local unless their redistribution right is separately established.
 data/documents/*
 !data/documents/.gitkeep
+!data/documents/CCAP_Tataouine.md
+!data/documents/CPTP_Tataouine.md
+!data/documents/TdR_Ketchi.md
 data/corpus_manifest.json
 data/chunking_output/*
 !data/chunking_output/.gitkeep
@@ -29,7 +34,6 @@ evidence/
 # Corpus-specific diagnostics and tests retained locally only.
 scripts/run_phase4_retrieval.py
 scripts/run_ccap_chunking_experiment.py
-tests/test_document_loader.py
 
 # Local logs and temporary/generated material.
 tmp/

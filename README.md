@@ -1,8 +1,14 @@
 # Assistant documentaire RAG — Analyse de cahiers des charges
 
-Projet universitaire de RAG local pour analyser des cahiers des charges et autres documents de référence. Le dépôt contient l'application et les tests, mais pas le corpus de travail ni les résultats d'exécution contenant des extraits de documents.
+Projet universitaire de RAG local pour analyser des cahiers des charges et autres documents de référence. Le dépôt contient l'application, les tests et les trois documents Markdown CONCEPT explicitement autorisés pour cette publication. Les bases locales, les résultats d'exécution et les documents tiers non autorisés restent exclus.
 
 **Auteurs :** Manel Souissi et Mohamed Raed Trifi
+
+## Contexte et choix du projet
+
+Manel Souissi et Mohamed Raed Trifi ont choisi ce projet RAG ensemble, car il constitue une base technique utile au PFE de Manel Souissi chez CONCEPT. Les trois documents Markdown provenant de CONCEPT sont publiés ici avec l’autorisation explicite de l’entreprise. Ils ne possèdent pas d’URL de téléchargement externe, car ils sont diffusés dans ce dépôt avec cette autorisation. Les documents professionnels originaux ne peuvent être montrés que si l’autorisation de CONCEPT le permet.
+
+Cette précision concerne uniquement les trois documents CONCEPT. Le PDF AfDB et le DOCX UNDP conservent des provenances et conditions de diffusion distinctes, indiquées dans les sections dédiées ; ils ne doivent pas être assimilés aux documents confidentiels de CONCEPT.
 
 ## Périmètre et formats
 
@@ -13,7 +19,21 @@ L'application prend en charge les formats Markdown, PDF textuel et DOCX :
 - les documents Markdown et DOCX ne reçoivent pas de numéros de page inventés ;
 - le chargement DOCX est pris en charge par `python-docx`.
 
-Le corpus universitaire utilisé durant le développement comprend des documents autorisés uniquement dans ce cadre. Les documents CONCEPT, les bases ChromaDB, les sorties d'indexation, les évaluations et les captures d'écran ne sont pas distribués dans ce dépôt public.
+Les bases ChromaDB, sorties d’indexation, évaluations locales et captures d’écran restent exclues du dépôt public.
+
+## Corpus de publication et provenance
+
+Le corpus local de production comporte cinq documents. Trois sont inclus dans le dépôt grâce à l’autorisation CONCEPT ; les deux autres ne sont **pas** redistribués.
+
+| Document | Format | Statut dans ce dépôt | Provenance / action requise |
+| --- | --- | --- | --- |
+| `CCAP_Tataouine.md` | Markdown | Inclus | Document CONCEPT, publication autorisée par CONCEPT. |
+| `CPTP_Tataouine.md` | Markdown | Inclus | Document CONCEPT, publication autorisée par CONCEPT. |
+| `TdR_Ketchi.md` | Markdown | Inclus | Document CONCEPT, publication autorisée par CONCEPT. |
+| `AfDB_Borana_Water_Supply_Addendum.pdf` | PDF | Non inclus | Télécharger depuis la [source officielle AfDB](https://www.afdb.org/sites/default/files/documents/project-related-procurement/addendum_no.1_ebc_dubluk_route_water_supply_borana_ii.pdf) après avoir vérifié les conditions applicables. |
+| `UNDP_Ghana_Terms_of_Reference.docx` | DOCX | Non inclus | Le fichier local n’a pas de lien officiel exact vérifié dans le projet. Obtenir une copie autorisée et confirmer les droits avant utilisation. |
+
+Les conditions AfDB autorisent le téléchargement/copie pour usage personnel et non commercial, mais ne donnent pas une autorisation claire de redistribution publique de ce fichier de marché : il reste donc hors du commit. Les conditions UNDP réservent également la redistribution des documents à une autorisation préalable, sauf indication contraire. Le clone public est reproductible avec les trois Markdown inclus ; la reproduction exacte du corpus à cinq documents reste conditionnée à l’obtention autorisée des deux documents tiers.
 
 ## Architecture RAG en huit étapes
 
@@ -50,27 +70,29 @@ Les dépendances Python sont répertoriées dans `requirements.txt`. ChromaDB es
 
 ## Préparer un corpus autorisé
 
-Le dépôt public ne contient aucun document de production. Placez uniquement des documents dont vous détenez les droits nécessaires dans `data/documents/`, puis créez localement `data/corpus_manifest.json` à partir de l'exemple :
+Le dépôt public contient les trois Markdown CONCEPT autorisés. Pour ajouter un document externe, placez uniquement une copie dont vous détenez les droits nécessaires dans `data/documents/`, puis créez localement `data/corpus_manifest.json` à partir de l'exemple :
 
 ```powershell
 Copy-Item data\corpus_manifest.example.json data\corpus_manifest.json
 ```
 
-Modifiez ensuite les noms dans `active_documents` afin qu'ils correspondent exactement aux fichiers placés dans `data/documents/`. Cette clé est obligatoire et constitue le seul contrat lu par `src.corpus.load_active_document_paths()`. Les clés `validation_samples` et `public_source_references` sont descriptives et facultatives pour le chargement.
+Le manifeste d’exemple active les trois Markdown inclus. Ajoutez les noms exacts des fichiers tiers à `active_documents` uniquement après leur téléchargement autorisé. Cette clé est obligatoire et constitue le seul contrat lu par `src.corpus.load_active_document_paths()`. Les clés `validation_samples`, `public_source_references` et `optional_external_documents` sont descriptives et facultatives pour le chargement.
 
 Exemple minimal :
 
 ```json
 {
-  "active_documents": ["authorized_public_document.pdf"],
+  "active_documents": [
+    "CCAP_Tataouine.md",
+    "CPTP_Tataouine.md",
+    "TdR_Ketchi.md"
+  ],
   "validation_samples": [],
-  "public_source_references": {
-    "authorized_public_document.pdf": "https://publisher.example.org/authorized-public-document"
-  }
+  "public_source_references": {}
 }
 ```
 
-Le PDF AfDB utilisé comme référence locale provenait de la [source officielle AfDB](https://www.afdb.org/sites/default/files/documents/project-related-procurement/addendum_no.1_ebc_dubluk_route_water_supply_borana_ii.pdf). Ce lien est fourni comme référence de téléchargement ; son accès public ne vaut pas autorisation de redistribution dans ce dépôt.
+Pour reproduire le corpus local à cinq documents, ajoutez également le PDF AfDB depuis sa source officielle et une copie du DOCX UNDP dont la provenance et le droit de redistribution ont été confirmés. N’ajoutez jamais à Git une base ChromaDB, un manifest local, des documents tiers ou un document professionnel qui n’est pas explicitement autorisé.
 
 ## Indexer et lancer l'application
 
@@ -81,7 +103,7 @@ Après avoir préparé un corpus autorisé et démarré Ollama :
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-L'index local est créé sous `data/chroma_db/` et reste ignoré par Git. L'interface utilise `nomic-embed-text:latest` pour les embeddings, `qwen3:1.7b` pour la génération, et une recherche Top-k configurée par l'application.
+L'index local est créé sous `data/chroma_db/` et reste ignoré par Git. L'interface utilise `nomic-embed-text:latest` pour les embeddings, `qwen3:1.7b` pour la génération, et une recherche Top-k configurée par l'application. La configuration locale finale vérifiée comptait 33 vecteurs pour les cinq documents ; un clone utilisant uniquement les trois Markdown inclus produira un index différent.
 
 ## Tests
 

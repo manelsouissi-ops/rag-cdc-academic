@@ -1,9 +1,15 @@
 {
   "active_documents": [
-    "authorized_public_document.pdf"
+    "CCAP_Tataouine.md",
+    "CPTP_Tataouine.md",
+    "TdR_Ketchi.md"
   ],
   "validation_samples": [],
   "public_source_references": {
-    "authorized_public_document.pdf": "https://publisher.example.org/authorized-public-document"
+    "AfDB_Borana_Water_Supply_Addendum.pdf": "https://www.afdb.org/sites/default/files/documents/project-related-procurement/addendum_no.1_ebc_dubluk_route_water_supply_borana_ii.pdf"
+  },
+  "optional_external_documents": {
+    "AfDB_Borana_Water_Supply_Addendum.pdf": "Download yourself from the official AfDB URL; it is not bundled because redistribution permission was not established.",
+    "UNDP_Ghana_Terms_of_Reference.docx": "Not bundled. No exact official download URL for this local DOCX was verified; obtain an authorized copy and confirm redistribution rights before adding it to active_documents."
   }
 }
